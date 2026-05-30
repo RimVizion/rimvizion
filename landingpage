@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rim Vizion — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #c9a227;
+      --gold-light: #f0c84a;
+      --purple: #7b2fbf;
+      --purple-light: #a855f7;
+      --chrome: #d4d4d4;
+      --chrome-dark: #888;
+      --bg: #050505;
+      --carbon: #111;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Carbon-fiber tile background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.015) 0px,
+          rgba(255,255,255,0.015) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255,255,255,0.015) 0px,
+          rgba(255,255,255,0.015) 1px,
+          transparent 1px,
+          transparent 12px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Ambient glow blobs ── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .blob-purple {
+      width: 600px; height: 600px;
+      background: var(--purple);
+      top: -100px; right: -150px;
+    }
+    .blob-gold {
+      width: 500px; height: 500px;
+      background: var(--gold);
+      bottom: -80px; left: -120px;
+      animation-delay: -6s;
+    }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.08); }
+    }
+
+    /* ── Diagonal speed lines ── */
+    .speed-lines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .speed-lines span {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,162,39,0.25), transparent);
+      transform-origin: left center;
+      transform: rotate(-18deg);
+      animation: streak 4s linear infinite;
+      opacity: 0;
+    }
+    .speed-lines span:nth-child(1)  { width: 60%; top: 20%; left: -10%; animation-delay: 0s; }
+    .speed-lines span:nth-child(2)  { width: 40%; top: 35%; left: -5%;  animation-delay: 1.2s; }
+    .speed-lines span:nth-child(3)  { width: 70%; top: 55%; left: -15%; animation-delay: 2.4s; }
+    .speed-lines span:nth-child(4)  { width: 45%; top: 70%; left: -8%;  animation-delay: 0.6s; }
+    .speed-lines span:nth-child(5)  { width: 55%; top: 85%; left: -12%; animation-delay: 1.8s; }
+    @keyframes streak {
+      0%   { opacity: 0; transform: rotate(-18deg) translateX(0); }
+      20%  { opacity: 1; }
+      80%  { opacity: 0.5; }
+      100% { opacity: 0; transform: rotate(-18deg) translateX(120vw); }
+    }
+
+    /* ── Main wrapper ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 2rem 1.5rem;
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ── Logo ── */
+    .logo-wrap {
+      animation: fadeDown 0.9s cubic-bezier(.22,1,.36,1) both;
+    }
+    .logo-wrap img {
+      width: min(420px, 90vw);
+      filter: drop-shadow(0 0 40px rgba(201,162,39,0.5))
+              drop-shadow(0 0 80px rgba(123,47,191,0.35));
+    }
+
+    /* ── Chrome divider ── */
+    .divider {
+      width: min(520px, 85vw);
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--chrome-dark) 15%,
+        var(--gold-light) 40%,
+        var(--chrome) 50%,
+        var(--gold-light) 60%,
+        var(--chrome-dark) 85%,
+        transparent 100%
+      );
+      animation: fadeIn 1s 0.4s both;
+      position: relative;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 10px var(--gold);
+    }
+    .divider::before { left: 0; }
+    .divider::after  { right: 0; }
+
+    /* ── Headline ── */
+    .headline {
+      animation: fadeUp 0.9s 0.3s cubic-bezier(.22,1,.36,1) both;
+    }
+    .headline h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 6vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--chrome) 20%, var(--gold-light) 50%, var(--chrome) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      position: relative;
+    }
+    .headline h1::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 20%, rgba(201,162,39,0.12) 50%, transparent 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: blur(8px);
+    }
+
+    .headline .sub {
+      margin-top: 0.75rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--purple-light);
+    }
+
+    /* ── Body copy ── */
+    .copy {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+      max-width: 560px;
+      animation: fadeUp 0.9s 0.5s cubic-bezier(.22,1,.36,1) both;
+    }
+    .copy strong {
+      color: var(--gold-light);
+      font-weight: 400;
+    }
+
+    /* ── Notify form ── */
+    .notify {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.9s 0.65s cubic-bezier(.22,1,.36,1) both;
+    }
+    .notify input[type="email"] {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,162,39,0.35);
+      border-radius: 4px;
+      padding: 0.75rem 1.2rem;
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      width: min(300px, 80vw);
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .notify input[type="email"]::placeholder { color: rgba(255,255,255,0.3); }
+    .notify input[type="email"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(201,162,39,0.2);
+    }
+    .notify button {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+      background-size: 200% auto;
+      border: none;
+      border-radius: 4px;
+      padding: 0.75rem 1.6rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1a0e00;
+      cursor: pointer;
+      transition: background-position 0.4s, box-shadow 0.3s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .notify button:hover {
+      background-position: right center;
+      box-shadow: 0 0 28px rgba(201,162,39,0.55);
+      transform: translateY(-1px);
+    }
+    .notify button:active { transform: translateY(0); }
+    .notify button.success {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+      color: #fff;
+    }
+
+    /* ── Domain badge ── */
+    .domain {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.25);
+      animation: fadeIn 1s 1s both;
+    }
+    .domain a {
+      color: rgba(168,85,247,0.6);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .domain a:hover { color: var(--purple-light); }
+
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── Checkered race stripe footer ── */
+    .race-stripe {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold) 0px, var(--gold) 12px,
+        #1a1a1a 12px, #1a1a1a 24px
+      );
+      opacity: 0.6;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-purple"></div>
+  <div class="blob blob-gold"></div>
+
+  <div class="speed-lines">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="wrapper">
+
+    <div class="logo-wrap">
+      <img src="24627.jpg" alt="Rim Vizion Logo" />
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="headline">
+      <h1 data-text="SOMETHING BOLD IS COMING">SOMETHING BOLD IS COMING</h1>
+      <p class="sub">rimvizion.com — Launching Soon</p>
+    </div>
+
+    <p class="copy">
+      We're putting the finishing touches on something built for
+      <strong>wheel enthusiasts, custom builds, and true car culture</strong>.
+      Drop your email below and be the first to know when we go live.
+    </p>
+
+    <div class="notify">
+      <input type="email" id="email" placeholder="your@email.com" />
+      <button id="notifyBtn" onclick="handleNotify()">Notify Me</button>
+    </div>
+
+    <p class="domain">© 2026 &nbsp;|&nbsp; <a href="https://rimvizion.com">rimvizion.com</a></p>
+
+  </div>
+
+  <div class="race-stripe"></div>
+
+  <script>
+    function handleNotify() {
+      const input = document.getElementById('email');
+      const btn   = document.getElementById('notifyBtn');
+      const val   = input.value.trim();
+      if (!val || !val.includes('@')) {
+        input.style.borderColor = '#e74c3c';
+        input.style.boxShadow   = '0 0 16px rgba(231,76,60,0.3)';
+        setTimeout(() => {
+          input.style.borderColor = '';
+          input.style.boxShadow   = '';
+        }, 1400);
+        return;
+      }
+      btn.textContent = '✓ You\'re on the list!';
+      btn.classList.add('success');
+      btn.disabled = true;
+      input.disabled = true;
+      input.value = '';
+      input.placeholder = 'We\'ll be in touch!';
+    }
+
+    document.getElementById('email').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleNotify();
+    });
+  </script>
+</body>
+</html>
